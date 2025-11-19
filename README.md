@@ -1,23 +1,23 @@
 ### Test Notes
 The initial assessment of the code indicates a few issues for me:
     - No dependancy injection is present
-        Solution: Add a constructor with dependancy injection for the data stores
+        - Solution: Add a constructor with dependancy injection for the data stores
     - The MakePayment method does too many things on its own.
-        Solution: Split out the business rules into seperate classes
+        - Solution: Split out the business rules into seperate classes
     - Following the above, the switch case causes the method to be open for modification, which violates the Open/Close principle
-        Solution: Implement an interface for the business rules and implement a separate class for each rule.    
+        - Solution: Implement an interface for the business rules and implement a separate class for each rule.    
     - The datasource, AccountDataStore, is not currently interfaced, making it difficult to inject test accounts
-        Solution: Implement an interface to allow for better testibility
+        - Solution: Implement an interface to allow for better testibility
     - There are no AppSettings present, so the dataStoreType will not be defined
-        Solution: Create an App.Config file to store the values for this
+        - Solution: Create an App.Config file to store the values for this
     - Comments are lacking in the code and readibility suffers because of it
-        Solution: Add comments for clarity
+        - Solution: Add comments for clarity
     - There is no logging in the code
-        Solution: Add logging
+        - Solution: Add logging
     - Deciding which data store to use multiple times causes code to be duplicated
-        Solution: Implement a factory so that it can decide on creation which data store to use
+        - Solution: Implement a factory so that it can decide on creation which data store to use
     - Result object only included if it was successful or not, no indication if the amounts were correctly updated
-        Solution: Add the account object to the result object to be able to confirm amounts
+        - Solution: Add the account object to the result object to be able to confirm amounts
 
 
 ### List of changes made
