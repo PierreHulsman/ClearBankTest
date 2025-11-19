@@ -1,5 +1,5 @@
 ### Test Notes
-The initial assessment of the code indicates a few issues for me:
+### The initial assessment of the code indicates a few issues for me:
     - No dependancy injection is present
         - Solution: Add a constructor with dependancy injection for the data stores
     - The MakePayment method does too many things on its own.
@@ -29,7 +29,7 @@ The initial assessment of the code indicates a few issues for me:
     - Encapsulated the MakePayment logic in a try catch to allow for error handling
     - Added account data to the MakePayment result to confirm that the amounts have updated correctly
 
-Follow up tasks I would do if I had more time:
+### Follow up tasks I would do if I had more time:
     - Add a composition root like a Startup.cws for the app to allow for proper setup and dependancy injection instead of having to make a concrete initialisation of the AccountDataStore and the PaymentRules.
     - Add an actual database table to be able to test the database interactions in the Unit tests.
     - Add logging to the app.
